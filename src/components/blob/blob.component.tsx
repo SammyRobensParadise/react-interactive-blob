@@ -25,7 +25,10 @@ const Blob = forwardRef<HTMLCanvasElement, BlobInterface>((props, ref): JSX.Elem
     viscosity = DEFAULT_OPTIONS.viscosity,
     rippleSpeed = DEFAULT_OPTIONS.rippleSpeed,
     wobble = DEFAULT_OPTIONS.wobble,
-    firmness = DEFAULT_OPTIONS.firmness
+    firmness = DEFAULT_OPTIONS.firmness,
+    noise = DEFAULT_OPTIONS.noise,
+    shape = DEFAULT_OPTIONS.shape,
+    seed
   } = props
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -50,7 +53,10 @@ const Blob = forwardRef<HTMLCanvasElement, BlobInterface>((props, ref): JSX.Elem
     viscosity,
     rippleSpeed,
     wobble,
-    firmness
+    firmness,
+    noise,
+    shape,
+    seed
   }
   const optionsRef = useRef(options)
   optionsRef.current = options
@@ -112,14 +118,17 @@ const Blob = forwardRef<HTMLCanvasElement, BlobInterface>((props, ref): JSX.Elem
     showMousePosition,
     viscosity,
     rippleSpeed,
-    firmness
+    firmness,
+    noise,
+    shape,
+    seed
   ])
 
   // changing `wobble` after mount gives the puddle a fresh wobble
-  const mounted = useRef(false)
+  const lastWobble = useRef(wobble)
   useEffect(() => {
-    if (mounted.current) blobRef.current?.kick(wobble)
-    mounted.current = true
+    if (wobble !== lastWobble.current) blobRef.current?.kick(wobble)
+    lastWobble.current = wobble
   }, [wobble])
 
   useEffect(() => {

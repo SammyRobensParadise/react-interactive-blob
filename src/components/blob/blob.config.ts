@@ -32,6 +32,10 @@ export const DEFAULT_VISCOSITY: number = SCALE_DEFAULT
 export const DEFAULT_SENSITIVITY: number = SCALE_DEFAULT
 /** Wobble given on mount, 0–10. 0 = starts perfectly still. */
 export const DEFAULT_WOBBLE: number = 0
+/** Background motion, 0–10. 0 = still when nothing touches it. */
+export const DEFAULT_NOISE: number = 0
+/** Rest shape the blob settles into. */
+export const DEFAULT_SHAPE = 'circle' as const
 
 /** Physical value at scale 1, 5 and 10 for each parameter. */
 export type ScaleRange = { min: number; mid: number; max: number }
@@ -41,8 +45,17 @@ export const STIFFNESS_RANGE: ScaleRange = { min: 5, mid: 50, max: 400 } // 1/s^
 export const TENSION_RANGE: ScaleRange = { min: 2, mid: 25, max: 150 } // rad^2/s^2
 export const DAMPING_RANGE: ScaleRange = { min: 0.4, mid: 2.4, max: 20 } // 1/s
 export const DRAG_RANGE: ScaleRange = { min: 4, mid: 20, max: 80 } // 1/s
+/**
+ * Background noise forcing at scale 1, 5 and 10, in multiples of the radius
+ * per second squared. Roughly ±1%, ±3.5% and ±10% of the radius of movement.
+ */
+export const NOISE_RANGE: ScaleRange = { min: 1.8, mid: 5.5, max: 15 }
 /** Initial wobble velocity per unit of `wobble`, as a fraction of radius per second. */
 export const WOBBLE_PER_UNIT = 0.48
+
+/** Clamp a 0–10 prop where 0 means off (wobble, noise). */
+export const clampOptionalScale = (value: number): number =>
+  Number.isFinite(value) ? Math.min(SCALE_MAX, Math.max(0, value)) : 0
 
 /** Clamp a prop to 1–10 (non-numbers fall back to 5). */
 export const clampScale = (value: number): number =>
@@ -60,6 +73,9 @@ export const fromScale = (value: number, { min, mid, max }: ScaleRange): number 
 export const MAX_BULGE = 0.5
 /** Breathing room around the blob inside the canvas, in CSS px (fits markers). */
 export const CANVAS_PADDING = 8
+/** Smallest radius of the random puddle shape, as a fraction of `radius`. */
+export const RANDOM_SHAPE_MIN = 0.6
+
 /** Canvas height needed to show a blob of `radius` at its largest bulge. */
 export const canvasHeightFor = (radius: number): number =>
   Math.ceil(2 * radius * (1 + MAX_BULGE)) + 2 * CANVAS_PADDING

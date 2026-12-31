@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test'
 
-const STORY = '/iframe.html?id=blob--blob&viewMode=story'
+const storyUrl = (id = 'playground') => `/iframe.html?id=blob--${id}&viewMode=story`
 
 type Snapshot = {
   width: number
@@ -45,11 +45,12 @@ async function snapshot(page: Page): Promise<Snapshot> {
 
 const spread = (xs: number[]) => Math.max(...xs) - Math.min(...xs)
 
-async function open(page: Page, args = '') {
+async function open(page: Page, args = '', story = 'playground') {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-  await page.goto(args ? `${STORY}&args=${args}` : STORY)
+  const url = storyUrl(story)
+  await page.goto(args ? `${url}&args=${args}` : url)
   await page.waitForSelector('canvas')
   // let a few animation frames paint
   await page.waitForTimeout(300)
@@ -280,5 +281,103 @@ test.describe('1–10 physics scale', () => {
     expect(spread((await snapshot(page)).radii)).toBeGreaterThan(8)
     await open(page, 'wobble:0;radius:128')
     expect(spread((await snapshot(page)).radii)).toBeLessThanOrEqual(2)
+  })
+})
+
+test.describe('shapes', () => {
+  const R = 128
+  // ray k points at angle k * 22.5deg (0 = right, 4 = down, 8 = left, 12 = up)
+
+  test('square has corners at the radius and flat sides', async ({ page }) => {
+    await open(page, `shape:square;radius:${R};points:48`)
+    const s = await snapshot(page)
+    const corners = [s.radii[2], s.radii[6], s.radii[10], s.radii[14]]
+    const sides = [s.radii[0], s.radii[4], s.radii[8], s.radii[12]]
+    for (const c of corners) expect(Math.abs(c - R)).toBeLessThanOrEqual(6) // corners are slightly rounded
+    for (const side of sides) expect(Math.abs(side - R / Math.SQRT2)).toBeLessThanOrEqual(3)
+  })
+
+  test('triangle points up with its apex at the radius', async ({ page }) => {
+    await open(page, `shape:triangle;radius:${R};points:48`)
+    const s = await snapshot(page)
+    expect(Math.abs(s.radii[12] - R)).toBeLessThanOrEqual(8) // apex
+    expect(Math.abs(s.radii[4] - R / 2)).toBeLessThanOrEqual(3) // middle of the bottom edge
+    // left/right symmetric
+    expect(Math.abs(s.radii[0] - s.radii[8])).toBeLessThanOrEqual(2)
+  })
+
+  test('random puddle stays within the radius and is reproducible by seed', async ({ page }) => {
+    await open(page, `shape:random;radius:${R};seed:42`)
+    const a = await snapshot(page)
+    expect(Math.max(...a.radii)).toBeLessThanOrEqual(R + 2)
+    expect(Math.min(...a.radii)).toBeGreaterThanOrEqual(R * 0.6 - 3)
+    expect(spread(a.radii)).toBeGreaterThan(10) // not a circle
+    await open(page, `shape:random;radius:${R};seed:42`)
+    expect((await snapshot(page)).radii).toEqual(a.radii)
+    await open(page, `shape:random;radius:${R};seed:43`)
+    expect((await snapshot(page)).radii).not.toEqual(a.radii)
+  })
+
+  test('shape stories render', async ({ page }) => {
+    for (const story of ['circle', 'square', 'triangle', 'random-puddle', 'background-noise']) {
+      const errors = await open(page, '', story)
+      expect((await snapshot(page)).filled).toBeGreaterThan(1000)
+      expect(errors).toEqual([])
+    }
+  })
+
+  test('changing shape morphs the blob into the new shape', async ({ page }) => {
+    await open(page, `shape:circle;radius:${R}`)
+    await page.evaluate(() => {
+      const w = window as any
+      w.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+        storyId: 'blob--playground',
+        updatedArgs: { shape: 'square' }
+      })
+    })
+    // right after the change it is still mid-morph (not yet a square)...
+    await page.waitForTimeout(50)
+    expect(Math.abs((await snapshot(page)).radii[0] - R / Math.SQRT2)).toBeGreaterThan(5)
+    // ...then it settles into the square and the loop sleeps
+    await expect.poll(async () => countRafs(page, 250), { timeout: 8000, intervals: [250] }).toBe(0)
+    const s = await snapshot(page)
+    expect(Math.abs(s.radii[0] - R / Math.SQRT2)).toBeLessThanOrEqual(3)
+  })
+})
+
+test.describe('background noise', () => {
+  test('noise keeps the blob moving gently with no pointer', async ({ page }) => {
+    const R = 128
+    await open(page, `noise:5;radius:${R}`)
+    expect(await countRafs(page, 1000)).toBeGreaterThan(10) // loop keeps running (and noise builds up)
+    const samples: number[][] = []
+    for (let i = 0; i < 8; i++) {
+      samples.push((await snapshot(page)).radii)
+      await page.waitForTimeout(150)
+    }
+    // it moves: total change of the outline between first and later samples...
+    const moved = samples
+      .slice(1)
+      .map((r) => r.reduce((sum, x, k) => sum + Math.abs(x - samples[0][k]), 0))
+    expect(Math.max(...moved)).toBeGreaterThan(4)
+    // ...but only a little
+    for (const r of samples) {
+      expect(Math.max(...r)).toBeLessThan(R * 1.2)
+      expect(Math.min(...r)).toBeGreaterThan(R * 0.8)
+    }
+  })
+
+  test('higher noise moves the blob more', async ({ page }) => {
+    const motion = async (noise: number) => {
+      await open(page, `noise:${noise};radius:128`)
+      await page.waitForTimeout(1500)
+      let maxSpread = 0
+      for (let i = 0; i < 8; i++) {
+        maxSpread = Math.max(maxSpread, spread((await snapshot(page)).radii))
+        await page.waitForTimeout(150)
+      }
+      return maxSpread
+    }
+    expect(await motion(9)).toBeGreaterThan(await motion(2))
   })
 })
