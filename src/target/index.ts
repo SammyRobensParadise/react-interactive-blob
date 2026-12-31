@@ -1,4 +1,5 @@
 import Blob from '../components/blob/blob.component'
-import { BlobInterface } from '../components/blob/blob.types'
+import type { BlobInterface, BlobShape } from '../components/blob/blob.types'
 
-export { Blob, BlobInterface }
+export { Blob }
+export type { BlobInterface, BlobShape }
