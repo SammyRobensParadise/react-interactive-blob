@@ -8,6 +8,8 @@ name: Release
 # One-time setup on npmjs.com: package Settings → Trusted publishing →
 # GitHub Actions, repository SammyRobensParadise/react-interactive-blob,
 # workflow filename "release.yml", environment "npm".
+#
+# After publishing, the Storybook docs are redeployed to GitHub Pages (docs.yml).
 
 on:
   push:
@@ -81,3 +83,10 @@ jobs:
           PRERELEASE=""
           [[ "$GITHUB_REF_NAME" == *-* ]] && PRERELEASE="--prerelease"
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md $PRERELEASE
+
+  docs:
+    name: Deploy docs
+    needs: publish # only after the npm release succeeded
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs.yml

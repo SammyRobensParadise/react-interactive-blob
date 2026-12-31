@@ -180,11 +180,13 @@ Releases are published to npm by GitHub Actions when a version tag is pushed. No
    npm version minor        # or patch / major; updates package.json and creates the vX.Y.Z tag
    git push --follow-tags
    ```
-3. The **Release** workflow runs the full CI (typecheck, build, Storybook build, e2e tests), checks that the tag matches `package.json`, publishes to npm and creates a GitHub release from the CHANGELOG section.
+3. The **Release** workflow runs the full CI (typecheck, build, Storybook build, e2e tests), checks that the tag matches `package.json`, publishes to npm, creates a GitHub release from the CHANGELOG section, and then redeploys this Storybook to GitHub Pages.
 
 Pre-release tags such as `v0.2.0-beta.1` are published under npm's `next` dist-tag, so `npm install react-interactive-blob` keeps installing the latest stable release.
 
-Every push to `main` and every pull request runs the **CI** workflow.
+Every push to `main` and every pull request runs the **CI** workflow. Neither of these publishes anything.
+
+To redeploy the docs without a release, run the **Deploy docs** workflow from the repository's Actions tab ("Run workflow"). `make publish` does the same from your machine.
 
 ## License
 
