@@ -1,0 +1,45 @@
+name: Deploy docs
+
+# Builds Storybook and publishes it to the gh-pages branch, which GitHub Pages
+# serves at https://sammyrobensparadise.github.io/react-interactive-blob/
+#
+# Runs automatically after a successful npm release (called from release.yml),
+# or manually from the Actions tab ("Run workflow") to redeploy the docs
+# without publishing anything to npm.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: write # push to the gh-pages branch
+
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy Storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      - name: Deploy to gh-pages
+        run: >
+          npx gh-pages
+          --dist storybook-static
+          --nojekyll
+          --user "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          --message "Deploy Storybook for ${{ github.ref_name }} (${{ github.sha }})"
