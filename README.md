@@ -22,6 +22,7 @@ An interactive, customizable blob for React. It behaves like a **puddle of water
 - [How it works](#how-it-works)
 - [Migrating from 0.0.x](#migrating-from-00x)
 - [Development](#development)
+- [Releasing](#releasing)
 
 ## Getting started
 
@@ -168,6 +169,22 @@ src/components/blob/blob.config.ts      Defaults and the 1–10 → physics mapp
 src/stories/                             Storybook stories and docs
 e2e/                                     Playwright tests
 ```
+
+## Releasing
+
+Releases are published to npm by GitHub Actions when a version tag is pushed. No npm token is stored: the workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), and each release gets a provenance badge on npm.
+
+1. Add the new version's notes under a `## x.y.z` heading in `CHANGELOG.md` and commit.
+2. Bump the version and tag it, then push:
+   ```bash
+   npm version minor        # or patch / major; updates package.json and creates the vX.Y.Z tag
+   git push --follow-tags
+   ```
+3. The **Release** workflow runs the full CI (typecheck, build, Storybook build, e2e tests), checks that the tag matches `package.json`, publishes to npm and creates a GitHub release from the CHANGELOG section.
+
+Pre-release tags such as `v0.2.0-beta.1` are published under npm's `next` dist-tag, so `npm install react-interactive-blob` keeps installing the latest stable release.
+
+Every push to `main` and every pull request runs the **CI** workflow.
 
 ## License
 

@@ -35,6 +35,7 @@ This release contains breaking changes. See [Migrating from 0.0.x](README.md#mig
 
 - Storybook 11 (Vite), TypeScript 5.9, Rollup 4.
 - Playwright end-to-end tests (`make test`).
+- GitHub Actions: CI on pushes and pull requests, and tag-triggered npm publishing with trusted publishing and provenance.
 - `npm audit`: 0 vulnerabilities.
 
 ## 0.0.1
