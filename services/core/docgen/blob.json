@@ -1,0 +1,629 @@
+{
+  "components": {
+    "blob": {
+      "id": "blob",
+      "path": "./src/stories/Blob.stories.tsx",
+      "name": "Blob",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Blob",
+        "exportName": "default",
+        "filePath": "src/components/blob/blob.component.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Fill colour of the blob. Solid colours only.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.color"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Furthest distance from the centre to the edge at rest, in CSS px. Also sets the canvas height.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.radius"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"circle\" | \"square\" | \"triangle\" | \"random\"",
+              "value": [
+                {
+                  "value": "\"circle\""
+                },
+                {
+                  "value": "\"square\""
+                },
+                {
+                  "value": "\"triangle\""
+                },
+                {
+                  "value": "\"random\""
+                }
+              ]
+            },
+            "description": "Rest shape the blob settles back into. `random` is an organic puddle.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.shape"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "seed": {
+            "name": "seed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Seed for the `random` shape so the same puddle is drawn every time. Random per mount if omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "sensitivity": {
+            "name": "sensitivity",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "1–10: how strongly the pointer drags the surface, like a finger through water.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.sensitivity"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "viscosity": {
+            "name": "viscosity",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "1–10: how quickly ripples die out. 1 = watery, 10 = syrupy.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.viscosity"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "rippleSpeed": {
+            "name": "rippleSpeed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "1–10: how fast ripples travel around the edge.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.rippleSpeed"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "firmness": {
+            "name": "firmness",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "1–10: how firmly the blob is pulled back into its rest shape.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.firmness"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "1–10: simulation speed. 5 = real time.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.speed"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "wobble": {
+            "name": "wobble",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "0–10: wobble given on mount. 0 = starts still.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.wobble"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "noise": {
+            "name": "noise",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "0–10: background motion so the blob keeps moving gently on its own. 0 = off.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.noise"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "points": {
+            "name": "points",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of points used to build the outline (minimum 3).",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.points"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "smoothing": {
+            "name": "smoothing",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Draw smooth curves between points instead of straight lines.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.smoothing"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "markers": {
+            "name": "markers",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show square markers at each point.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.markers"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "showMousePosition": {
+            "name": "showMousePosition",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the pointer's direction projected onto the blob.",
+            "defaultValue": {
+              "value": "DEFAULT_OPTIONS.showMousePosition"
+            },
+            "parent": {
+              "name": "BlobInterface",
+              "fileName": "src/components/blob/blob.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BlobInterface",
+                "fileName": "src/components/blob/blob.types.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "LegacyRef<HTMLCanvasElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "Fill colour of the blob. Solid colours only.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.color"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Furthest distance from the centre to the edge at rest, in CSS px. Also sets the canvas height.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.radius"
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "Rest shape the blob settles back into. `random` is an organic puddle.",
+          "type": {
+            "required": false,
+            "raw": "\"circle\" | \"square\" | \"triangle\" | \"random\"",
+            "name": "enum",
+            "value": [
+              "circle",
+              "square",
+              "triangle",
+              "random"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"circle\" | \"square\" | \"triangle\" | \"random\""
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.shape"
+            }
+          }
+        },
+        "seed": {
+          "name": "seed",
+          "description": "Seed for the `random` shape so the same puddle is drawn every time. Random per mount if omitted.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "sensitivity": {
+          "name": "sensitivity",
+          "description": "1–10: how strongly the pointer drags the surface, like a finger through water.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.sensitivity"
+            }
+          }
+        },
+        "viscosity": {
+          "name": "viscosity",
+          "description": "1–10: how quickly ripples die out. 1 = watery, 10 = syrupy.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.viscosity"
+            }
+          }
+        },
+        "rippleSpeed": {
+          "name": "rippleSpeed",
+          "description": "1–10: how fast ripples travel around the edge.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.rippleSpeed"
+            }
+          }
+        },
+        "firmness": {
+          "name": "firmness",
+          "description": "1–10: how firmly the blob is pulled back into its rest shape.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.firmness"
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "1–10: simulation speed. 5 = real time.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.speed"
+            }
+          }
+        },
+        "wobble": {
+          "name": "wobble",
+          "description": "0–10: wobble given on mount. 0 = starts still.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.wobble"
+            }
+          }
+        },
+        "noise": {
+          "name": "noise",
+          "description": "0–10: background motion so the blob keeps moving gently on its own. 0 = off.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.noise"
+            }
+          }
+        },
+        "points": {
+          "name": "points",
+          "description": "Number of points used to build the outline (minimum 3).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.points"
+            }
+          }
+        },
+        "smoothing": {
+          "name": "smoothing",
+          "description": "Draw smooth curves between points instead of straight lines.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.smoothing"
+            }
+          }
+        },
+        "markers": {
+          "name": "markers",
+          "description": "Show square markers at each point.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.markers"
+            }
+          }
+        },
+        "showMousePosition": {
+          "name": "showMousePosition",
+          "description": "Show the pointer's direction projected onto the blob.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "DEFAULT_OPTIONS.showMousePosition"
+            }
+          }
+        }
+      }
+    }
+  }
+}

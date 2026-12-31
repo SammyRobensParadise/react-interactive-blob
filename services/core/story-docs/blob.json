@@ -1,0 +1,726 @@
+{
+  "components": {
+    "blob": {
+      "id": "blob",
+      "name": "Blob",
+      "path": "./src/stories/Blob.stories.tsx",
+      "import": "import { Blob } from 'react-interactive-blob';\nimport {\n  DEFAULT_COLOR,\n  DEFAULT_RADIUS,\n  DEFAULT_SHAPE,\n  DEFAULT_SENSITIVITY,\n  DEFAULT_VISCOSITY,\n  DEFAULT_RIPPLE_SPEED,\n  DEFAULT_FIRMNESS,\n  DEFAULT_SPEED,\n  DEFAULT_WOBBLE,\n  DEFAULT_NOISE,\n  DEFAULT_NUMBER_POINTS,\n} from '../components/blob/blob.config';",
+      "stories": {
+        "blob--playground": {
+          "id": "blob--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Blob\n    color={DEFAULT_COLOR}\n    radius={DEFAULT_RADIUS}\n    shape={DEFAULT_SHAPE}\n    sensitivity={DEFAULT_SENSITIVITY}\n    viscosity={DEFAULT_VISCOSITY}\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}\n    firmness={DEFAULT_FIRMNESS}\n    speed={DEFAULT_SPEED}\n    wobble={DEFAULT_WOBBLE}\n    noise={DEFAULT_NOISE}\n    points={DEFAULT_NUMBER_POINTS}\n    smoothing\n    markers={false}\n    showMousePosition={false}\n  />\n);",
+          "template": [
+            "const Playground = () => (\n  <Blob",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={DEFAULT_COLOR}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={DEFAULT_RADIUS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape={DEFAULT_SHAPE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sensitivity",
+              "text": "\n    sensitivity={DEFAULT_SENSITIVITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "viscosity",
+              "text": "\n    viscosity={DEFAULT_VISCOSITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rippleSpeed",
+              "text": "\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firmness",
+              "text": "\n    firmness={DEFAULT_FIRMNESS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed={DEFAULT_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wobble",
+              "text": "\n    wobble={DEFAULT_WOBBLE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "noise",
+              "text": "\n    noise={DEFAULT_NOISE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "points",
+              "text": "\n    points={DEFAULT_NUMBER_POINTS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smoothing",
+              "text": "\n    smoothing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "markers",
+              "text": "\n    markers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMousePosition",
+              "text": "\n    showMousePosition={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "radius",
+                "shape",
+                "sensitivity",
+                "viscosity",
+                "rippleSpeed",
+                "firmness",
+                "speed",
+                "wobble",
+                "noise",
+                "points",
+                "smoothing",
+                "markers",
+                "showMousePosition"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Every prop is adjustable from the Controls panel."
+        },
+        "blob--circle": {
+          "id": "blob--circle",
+          "name": "Circle",
+          "snippet": "const Circle = () => (\n  <Blob\n    color={DEFAULT_COLOR}\n    radius={DEFAULT_RADIUS}\n    shape=\"circle\"\n    sensitivity={DEFAULT_SENSITIVITY}\n    viscosity={DEFAULT_VISCOSITY}\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}\n    firmness={DEFAULT_FIRMNESS}\n    speed={DEFAULT_SPEED}\n    wobble={DEFAULT_WOBBLE}\n    noise={DEFAULT_NOISE}\n    points={DEFAULT_NUMBER_POINTS}\n    smoothing\n    markers={false}\n    showMousePosition={false}\n  />\n);",
+          "template": [
+            "const Circle = () => (\n  <Blob",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={DEFAULT_COLOR}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={DEFAULT_RADIUS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"circle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sensitivity",
+              "text": "\n    sensitivity={DEFAULT_SENSITIVITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "viscosity",
+              "text": "\n    viscosity={DEFAULT_VISCOSITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rippleSpeed",
+              "text": "\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firmness",
+              "text": "\n    firmness={DEFAULT_FIRMNESS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed={DEFAULT_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wobble",
+              "text": "\n    wobble={DEFAULT_WOBBLE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "noise",
+              "text": "\n    noise={DEFAULT_NOISE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "points",
+              "text": "\n    points={DEFAULT_NUMBER_POINTS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smoothing",
+              "text": "\n    smoothing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "markers",
+              "text": "\n    markers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMousePosition",
+              "text": "\n    showMousePosition={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "radius",
+                "shape",
+                "sensitivity",
+                "viscosity",
+                "rippleSpeed",
+                "firmness",
+                "speed",
+                "wobble",
+                "noise",
+                "points",
+                "smoothing",
+                "markers",
+                "showMousePosition"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "blob--square": {
+          "id": "blob--square",
+          "name": "Square",
+          "snippet": "const Square = () => (\n  <Blob\n    color={DEFAULT_COLOR}\n    radius={DEFAULT_RADIUS}\n    shape=\"square\"\n    sensitivity={DEFAULT_SENSITIVITY}\n    viscosity={DEFAULT_VISCOSITY}\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}\n    firmness={DEFAULT_FIRMNESS}\n    speed={DEFAULT_SPEED}\n    wobble={DEFAULT_WOBBLE}\n    noise={DEFAULT_NOISE}\n    points={48}\n    smoothing\n    markers={false}\n    showMousePosition={false}\n  />\n);",
+          "template": [
+            "const Square = () => (\n  <Blob",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={DEFAULT_COLOR}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={DEFAULT_RADIUS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"square\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sensitivity",
+              "text": "\n    sensitivity={DEFAULT_SENSITIVITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "viscosity",
+              "text": "\n    viscosity={DEFAULT_VISCOSITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rippleSpeed",
+              "text": "\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firmness",
+              "text": "\n    firmness={DEFAULT_FIRMNESS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed={DEFAULT_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wobble",
+              "text": "\n    wobble={DEFAULT_WOBBLE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "noise",
+              "text": "\n    noise={DEFAULT_NOISE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "points",
+              "text": "\n    points={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smoothing",
+              "text": "\n    smoothing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "markers",
+              "text": "\n    markers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMousePosition",
+              "text": "\n    showMousePosition={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "radius",
+                "shape",
+                "sensitivity",
+                "viscosity",
+                "rippleSpeed",
+                "firmness",
+                "speed",
+                "wobble",
+                "noise",
+                "points",
+                "smoothing",
+                "markers",
+                "showMousePosition"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "blob--triangle": {
+          "id": "blob--triangle",
+          "name": "Triangle",
+          "snippet": "const Triangle = () => (\n  <Blob\n    color={DEFAULT_COLOR}\n    radius={DEFAULT_RADIUS}\n    shape=\"triangle\"\n    sensitivity={DEFAULT_SENSITIVITY}\n    viscosity={DEFAULT_VISCOSITY}\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}\n    firmness={DEFAULT_FIRMNESS}\n    speed={DEFAULT_SPEED}\n    wobble={DEFAULT_WOBBLE}\n    noise={DEFAULT_NOISE}\n    points={48}\n    smoothing\n    markers={false}\n    showMousePosition={false}\n  />\n);",
+          "template": [
+            "const Triangle = () => (\n  <Blob",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={DEFAULT_COLOR}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={DEFAULT_RADIUS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"triangle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sensitivity",
+              "text": "\n    sensitivity={DEFAULT_SENSITIVITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "viscosity",
+              "text": "\n    viscosity={DEFAULT_VISCOSITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rippleSpeed",
+              "text": "\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firmness",
+              "text": "\n    firmness={DEFAULT_FIRMNESS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed={DEFAULT_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wobble",
+              "text": "\n    wobble={DEFAULT_WOBBLE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "noise",
+              "text": "\n    noise={DEFAULT_NOISE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "points",
+              "text": "\n    points={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smoothing",
+              "text": "\n    smoothing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "markers",
+              "text": "\n    markers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMousePosition",
+              "text": "\n    showMousePosition={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "radius",
+                "shape",
+                "sensitivity",
+                "viscosity",
+                "rippleSpeed",
+                "firmness",
+                "speed",
+                "wobble",
+                "noise",
+                "points",
+                "smoothing",
+                "markers",
+                "showMousePosition"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "blob--random-puddle": {
+          "id": "blob--random-puddle",
+          "name": "Random Puddle",
+          "snippet": "const RandomPuddle = () => (\n  <Blob\n    color={DEFAULT_COLOR}\n    radius={DEFAULT_RADIUS}\n    shape=\"random\"\n    sensitivity={DEFAULT_SENSITIVITY}\n    viscosity={DEFAULT_VISCOSITY}\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}\n    firmness={DEFAULT_FIRMNESS}\n    speed={DEFAULT_SPEED}\n    wobble={DEFAULT_WOBBLE}\n    noise={DEFAULT_NOISE}\n    points={DEFAULT_NUMBER_POINTS}\n    smoothing\n    markers={false}\n    showMousePosition={false}\n    seed={7}\n  />\n);",
+          "template": [
+            "const RandomPuddle = () => (\n  <Blob",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={DEFAULT_COLOR}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={DEFAULT_RADIUS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"random\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sensitivity",
+              "text": "\n    sensitivity={DEFAULT_SENSITIVITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "viscosity",
+              "text": "\n    viscosity={DEFAULT_VISCOSITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rippleSpeed",
+              "text": "\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firmness",
+              "text": "\n    firmness={DEFAULT_FIRMNESS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed={DEFAULT_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wobble",
+              "text": "\n    wobble={DEFAULT_WOBBLE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "noise",
+              "text": "\n    noise={DEFAULT_NOISE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "points",
+              "text": "\n    points={DEFAULT_NUMBER_POINTS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smoothing",
+              "text": "\n    smoothing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "markers",
+              "text": "\n    markers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMousePosition",
+              "text": "\n    showMousePosition={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "seed",
+              "text": "\n    seed={7}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "radius",
+                "shape",
+                "sensitivity",
+                "viscosity",
+                "rippleSpeed",
+                "firmness",
+                "speed",
+                "wobble",
+                "noise",
+                "points",
+                "smoothing",
+                "markers",
+                "showMousePosition",
+                "seed"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An organic puddle whose furthest point is `radius`. Change `seed` for a different puddle."
+        },
+        "blob--background-noise": {
+          "id": "blob--background-noise",
+          "name": "Background Noise",
+          "snippet": "const BackgroundNoise = () => (\n  <Blob\n    color={DEFAULT_COLOR}\n    radius={DEFAULT_RADIUS}\n    shape=\"random\"\n    sensitivity={DEFAULT_SENSITIVITY}\n    viscosity={DEFAULT_VISCOSITY}\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}\n    firmness={DEFAULT_FIRMNESS}\n    speed={DEFAULT_SPEED}\n    wobble={DEFAULT_WOBBLE}\n    noise={5}\n    points={DEFAULT_NUMBER_POINTS}\n    smoothing\n    markers={false}\n    showMousePosition={false}\n    seed={3}\n  />\n);",
+          "template": [
+            "const BackgroundNoise = () => (\n  <Blob",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={DEFAULT_COLOR}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={DEFAULT_RADIUS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"random\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sensitivity",
+              "text": "\n    sensitivity={DEFAULT_SENSITIVITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "viscosity",
+              "text": "\n    viscosity={DEFAULT_VISCOSITY}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rippleSpeed",
+              "text": "\n    rippleSpeed={DEFAULT_RIPPLE_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firmness",
+              "text": "\n    firmness={DEFAULT_FIRMNESS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed={DEFAULT_SPEED}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wobble",
+              "text": "\n    wobble={DEFAULT_WOBBLE}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "noise",
+              "text": "\n    noise={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "points",
+              "text": "\n    points={DEFAULT_NUMBER_POINTS}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smoothing",
+              "text": "\n    smoothing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "markers",
+              "text": "\n    markers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMousePosition",
+              "text": "\n    showMousePosition={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "seed",
+              "text": "\n    seed={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "radius",
+                "shape",
+                "sensitivity",
+                "viscosity",
+                "rippleSpeed",
+                "firmness",
+                "speed",
+                "wobble",
+                "noise",
+                "points",
+                "smoothing",
+                "markers",
+                "showMousePosition",
+                "seed"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`noise` keeps the surface moving gently even when nothing touches it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
