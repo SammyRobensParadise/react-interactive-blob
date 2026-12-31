@@ -2,7 +2,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help container up all becos stop clean icons
+.PHONY: help build publish start storybook setup test
 
 help:
 	@echo "Makefile commands:"
@@ -12,6 +12,7 @@ help:
 	@echo "start       - starts the local development server"
 	@echo "storybook   - builds storybook static directory in /storybook-static"
 	@echo "setup       - installs development dependencies"
+	@echo "test        - runs Playwright end-to-end tests against storybook"
 	@echo "------------------------------------------------------------"
 
 build:
@@ -27,11 +28,15 @@ publish:
 start:
 	@echo "Starting Local Development Environment ... 👏"
 	npm run storybook
-storbook:
-	@echo "Building storybook in /storbook-static..."
+storybook:
+	@echo "Building storybook in /storybook-static..."
 	npm run build-storybook
 	@echo "Done! ✨"
 setup:
 	@echo "Installing Dependencies..."
 	npm install --legacy-peer-deps
+	@echo "Done! ✨"
+test:
+	@echo "Running end-to-end tests against Storybook... 🧪"
+	npm run test:e2e
 	@echo "Done! ✨"

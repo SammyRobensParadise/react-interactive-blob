@@ -1,180 +1,134 @@
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  forwardRef
-} from 'react'
-import {
-  DEFAULT_COLOR,
-  DEFAULT_ELASTICITY,
-  DEFAULT_FRICTION_COEFFICIENT,
-  DEFAULT_INITIAL_POINT_ACCELERATION,
-  DEFAULT_NUMBER_POINTS,
-  DEFAULT_RADIAL_EFFECT,
-  DEFAULT_RADIUS,
-  DEFAULT_SENSITIVITY,
-  DEFAULT_SPEED
-} from './blob.config'
+import React, { useEffect, useRef, forwardRef, useImperativeHandle } from 'react'
+import BlobInstance, { DEFAULT_OPTIONS } from './blob.renderer'
+import { canvasHeightFor } from './blob.config'
+import { BlobInterface } from './blob.types'
 
-import BlobInstance, { Point } from './blob.renderer'
-import { BlobInterface, coordinate2D } from './blob.types'
+/** Width available inside the parent's padding box. */
+const contentWidth = (el: HTMLElement): number => {
+  const style = window.getComputedStyle(el)
+  return Math.max(
+    0,
+    el.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0)
+  )
+}
 
-const Blob = forwardRef((props: BlobInterface, forwardRef): JSX.Element => {
+const Blob = forwardRef<HTMLCanvasElement, BlobInterface>((props, ref): JSX.Element => {
   const {
-    color = DEFAULT_COLOR,
-    radius = DEFAULT_RADIUS,
-    sensitivity = DEFAULT_SENSITIVITY,
-    points = DEFAULT_NUMBER_POINTS,
-    speed = DEFAULT_SPEED,
-    smoothing = true,
-    markers = true,
-    showMousePosition = false,
-    friction = DEFAULT_FRICTION_COEFFICIENT,
-    elasticity = DEFAULT_ELASTICITY,
-    acceleration = DEFAULT_INITIAL_POINT_ACCELERATION,
-    radial = DEFAULT_RADIAL_EFFECT,
-    height = window.innerHeight
+    color = DEFAULT_OPTIONS.color,
+    radius = DEFAULT_OPTIONS.radius,
+    sensitivity = DEFAULT_OPTIONS.sensitivity,
+    points = DEFAULT_OPTIONS.points,
+    speed = DEFAULT_OPTIONS.speed,
+    smoothing = DEFAULT_OPTIONS.smoothing,
+    markers = DEFAULT_OPTIONS.markers,
+    showMousePosition = DEFAULT_OPTIONS.showMousePosition,
+    viscosity = DEFAULT_OPTIONS.viscosity,
+    rippleSpeed = DEFAULT_OPTIONS.rippleSpeed,
+    wobble = DEFAULT_OPTIONS.wobble,
+    firmness = DEFAULT_OPTIONS.firmness
   } = props
 
-  const [blob, setBlob] = useState<BlobInstance | null>(null)
-  const localRef = useRef<HTMLCanvasElement | null>(null)
-  const [staleMousePoint] = useState<{ x: number; y: number }>({
-    x: 0,
-    y: 0
-  })
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const blobRef = useRef<BlobInstance | null>(null)
+  // the canvas is exactly tall enough for the blob at its largest bulge
+  const height = canvasHeightFor(radius > 0 ? radius : DEFAULT_OPTIONS.radius)
+  const heightRef = useRef(height)
+  const measureRef = useRef<() => void>(() => undefined)
+  heightRef.current = height
 
-  const handleResize = useCallback((): void => {
-    if (localRef.current && localRef.current.parentElement) {
-      localRef.current.width = localRef.current.parentElement.clientWidth
-      localRef.current.height = height
-      forwardRef = localRef
-      if (blob) {
-        blob.color = color
-      }
+  useImperativeHandle(ref, () => canvasRef.current as HTMLCanvasElement)
+
+  const options = {
+    color,
+    radius,
+    sensitivity,
+    points,
+    speed,
+    smoothing,
+    markers,
+    showMousePosition,
+    viscosity,
+    rippleSpeed,
+    wobble,
+    firmness
+  }
+  const optionsRef = useRef(options)
+  optionsRef.current = options
+
+  // create / destroy the simulation with the canvas
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+    const blob = new BlobInstance(canvas, optionsRef.current)
+    blobRef.current = blob
+
+    const measure = () => {
+      const parent = canvas.parentElement
+      blob.resize(parent ? contentWidth(parent) : canvas.clientWidth, heightRef.current)
     }
-  }, [blob, color, height])
+    measureRef.current = measure
+    measure()
 
-  const resize = useCallback((): void => {
-    handleResize()
-  }, [handleResize])
+    const parent = canvas.parentElement
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && parent ? new ResizeObserver(measure) : null
+    if (resizeObserver && parent) resizeObserver.observe(parent)
+    window.addEventListener('resize', measure)
 
-  useEffect((): void => {
-    handleResize()
-  }, [handleResize])
+    const intersectionObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver((entries) => blob.setVisible(entries[0].isIntersecting))
+        : null
+    intersectionObserver?.observe(canvas)
 
-  const mouseMove = useCallback(
-    (mouseMoveEvent: MouseEvent): void => {
-      if (blob) {
-        const pos = blob.center
-        const diff = {
-          x: mouseMoveEvent.clientX - pos.x,
-          y: mouseMoveEvent.clientY - pos.y
-        }
-        const dist = Math.sqrt(diff.x * diff.x + diff.y * diff.y)
-        let angle: null | number = null
+    const onMove = (e: PointerEvent) => blob.pointerMove(e.clientX, e.clientY, e.timeStamp)
+    const onLeave = () => blob.pointerLeave()
+    window.addEventListener('pointermove', onMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onLeave)
 
-        blob.mousePos = {
-          x: pos.x - mouseMoveEvent.clientX,
-          y: pos.y - mouseMoveEvent.clientY
-        }
-
-        if (dist < blob.radius) {
-          const vector = {
-            x: mouseMoveEvent.clientX + pos.x,
-            y: mouseMoveEvent.clientY + pos.y
-          }
-          angle = Math.atan2(vector.y, vector.x) + Math.random()
-        } else if (dist > blob.radius) {
-          const vector = {
-            x: mouseMoveEvent.clientX - pos.x,
-            y: mouseMoveEvent.clientY - pos.y
-          }
-          angle = Math.atan2(vector.y, vector.x) + Math.random()
-        }
-
-        if (typeof angle === 'number') {
-          let nearestPoint: null | Point = null
-          let distanceFromPoint = 1
-
-          blob.points.forEach((point: Point) => {
-            if (angle) {
-              if (Math.abs(angle - point.azimuth) < distanceFromPoint) {
-                nearestPoint = point
-                distanceFromPoint = Math.abs(angle - point.azimuth)
-              }
-            }
-          })
-
-          if (nearestPoint) {
-            let strength: coordinate2D | number = {
-              x: staleMousePoint.x - mouseMoveEvent.clientX,
-              y: staleMousePoint.y - mouseMoveEvent.clientY
-            }
-            strength =
-              Math.sqrt(strength.x * strength.x + strength.y * strength.y) *
-              sensitivity
-            nearestPoint = nearestPoint as Point
-            nearestPoint.acceleration = strength / 100
-          }
-        }
-
-        staleMousePoint.x = mouseMoveEvent.clientX
-        staleMousePoint.y = mouseMoveEvent.clientY
-      }
-    },
-    [blob, staleMousePoint, sensitivity]
-  )
-
-  useEffect(() => {
-    setBlob(
-      new BlobInstance(
-        color,
-        points,
-        smoothing,
-        markers,
-        showMousePosition,
-        speed,
-        friction,
-        elasticity,
-        acceleration,
-        radial
-      )
-    )
-  }, [setBlob])
-
-  useEffect(() => {
-    if (blob) {
-      if (localRef.current) {
-        blob.canvas = localRef.current
-        blob.radius = radius
-        blob.color = color
-        forwardRef = localRef
-      }
-    }
-  }, [blob, color, radius])
-
-  useEffect(() => {
-    if (blob?.canvas) {
-      blob?.init()
-      blob.render()
-    }
-  }, [blob])
-
-  useEffect(() => {
-    window.addEventListener('resize', resize)
     return () => {
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('resize', measure)
+      resizeObserver?.disconnect()
+      intersectionObserver?.disconnect()
+      blob.destroy()
+      blobRef.current = null
+      measureRef.current = () => undefined
     }
-  }, [resize])
-  useEffect(() => {
-    document.addEventListener('mousemove', mouseMove)
-    return () => {
-      document.removeEventListener('mousemove', mouseMove)
-    }
-  }, [mouseMove])
+  }, [])
 
-  return <canvas touch-action="none" ref={localRef} height={height} />
+  // live prop updates without recreating the simulation
+  useEffect(() => {
+    blobRef.current?.setOptions(optionsRef.current)
+  }, [
+    color,
+    radius,
+    sensitivity,
+    points,
+    speed,
+    smoothing,
+    markers,
+    showMousePosition,
+    viscosity,
+    rippleSpeed,
+    firmness
+  ])
+
+  // changing `wobble` after mount gives the puddle a fresh wobble
+  const mounted = useRef(false)
+  useEffect(() => {
+    if (mounted.current) blobRef.current?.kick(wobble)
+    mounted.current = true
+  }, [wobble])
+
+  useEffect(() => {
+    measureRef.current()
+  }, [height])
+
+  return <canvas ref={canvasRef} style={{ display: 'block' }} />
 })
+
+Blob.displayName = 'Blob'
 
 export default Blob

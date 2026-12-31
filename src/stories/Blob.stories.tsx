@@ -6,11 +6,11 @@ import { BlobInterface } from '../components/blob/blob.types'
 
 import {
   DEFAULT_COLOR,
-  DEFAULT_ELASTICITY,
-  DEFAULT_FRICTION_COEFFICIENT,
-  DEFAULT_INITIAL_POINT_ACCELERATION,
+  DEFAULT_RIPPLE_SPEED,
+  DEFAULT_VISCOSITY,
+  DEFAULT_WOBBLE,
   DEFAULT_NUMBER_POINTS,
-  DEFAULT_RADIAL_EFFECT,
+  DEFAULT_FIRMNESS,
   DEFAULT_RADIUS,
   DEFAULT_SENSITIVITY,
   DEFAULT_SPEED
@@ -34,44 +34,44 @@ export default {
     },
     radius: {
       name: 'radius',
-      control: { type: 'range', min: 1, max: window.innerWidth / 4, step: 10 },
+      control: { type: 'range', min: 1, max: 400, step: 1 },
       defaultValue: DEFAULT_RADIUS,
       description: 'Radius of the blob component',
       type: 'number'
     },
     sensitivity: {
       name: 'sensitivity',
-      control: { type: 'range', min: 0.1, max: 10, step: 0.1 },
+      control: { type: 'range', min: 1, max: 10, step: 0.5 },
       defaultValue: DEFAULT_SENSITIVITY,
-      description: 'Sensitivity of the blob component to mouse jitter',
+      description: '1–10: how strongly the pointer drags the surface, like a finger through water',
       type: 'number'
     },
-    friction: {
-      name: 'friction',
-      control: { type: 'range', min: 0, max: 0.9, step: 0.0001 },
-      defaultValue: DEFAULT_FRICTION_COEFFICIENT,
-      description: 'Coefficient of friction',
+    viscosity: {
+      name: 'viscosity',
+      control: { type: 'range', min: 1, max: 10, step: 0.5 },
+      defaultValue: DEFAULT_VISCOSITY,
+      description: '1–10: viscosity. 1 = watery, ripples ring for a long time; 10 = syrupy',
       type: 'number'
     },
-    elasticity: {
-      name: 'elasticity',
-      control: { type: 'range', min: 0, max: 0.002, step: 0.0001 },
-      defaultValue: DEFAULT_ELASTICITY,
-      description: 'Elasticity of the blob',
+    rippleSpeed: {
+      name: 'rippleSpeed',
+      control: { type: 'range', min: 1, max: 10, step: 0.5 },
+      defaultValue: DEFAULT_RIPPLE_SPEED,
+      description: '1–10: surface tension. Higher = ripples travel round the edge faster',
       type: 'number'
     },
-    acceleration: {
-      name: 'acceleration',
-      control: { type: 'range', min: -10, max: 10, step: 0.5 },
-      defaultValue: DEFAULT_INITIAL_POINT_ACCELERATION,
-      description: 'The acceleration of each point',
+    wobble: {
+      name: 'wobble',
+      control: { type: 'range', min: 0, max: 10, step: 0.5 },
+      defaultValue: DEFAULT_WOBBLE,
+      description: '0–10: wobble on mount (0 = starts still). Changing it re-wobbles the blob',
       type: 'number'
     },
-    radial: {
-      name: 'radial',
-      control: { type: 'range', min: -10, max: 10, step: 0.5 },
-      defaultValue: DEFAULT_RADIAL_EFFECT,
-      description: 'The radial effect constant',
+    firmness: {
+      name: 'firmness',
+      control: { type: 'range', min: 1, max: 10, step: 0.5 },
+      defaultValue: DEFAULT_FIRMNESS,
+      description: '1–10: how firmly the bowl pulls the blob back into a circle',
       type: 'number'
     },
     points: {
@@ -83,16 +83,9 @@ export default {
     },
     speed: {
       name: 'speed',
-      control: { type: 'range', min: 1, max: 10, step: 0.25 },
+      control: { type: 'range', min: 1, max: 10, step: 0.5 },
       defaultValue: DEFAULT_SPEED,
-      description: 'Speed of continuious point motion',
-      type: 'number'
-    },
-    height: {
-      name: 'height',
-      control: { type: 'range', min: 1, max: window.innerHeight, step: 5 },
-      defaultValue: window.innerHeight - 250,
-      description: 'Canvas Height',
+      description: '1–10: simulation speed. 5 = real time',
       type: 'number'
     },
     smoothing: {

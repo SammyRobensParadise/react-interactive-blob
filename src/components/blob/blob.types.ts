@@ -3,28 +3,26 @@ export interface BlobInterface {
   color?: string
   // outer radius of the blob component.
   radius?: number
-  // sensitivity of blob to mouse jitter
+  // 1–10: how strongly the pointer drags the surface (default 5)
   sensitivity?: number
   // the number of points used to construct the blob
   points?: number
-  // speed of continuious point motion
+  // 1–10: simulation speed, 5 = real time (default 5)
   speed?: number
   // smoothing between points
   smoothing?: boolean
-  // coefficient of friction
-  friction?: number
-  // elasticity of the blob
-  elasticity?: number
-  // the acceleration of each point
-  acceleration?: number
-  // radial effect constant
-  radial?: number
+  // 1–10: viscosity, 1 = watery, 10 = syrupy (default 5)
+  viscosity?: number
+  // 1–10: surface tension, how fast ripples travel (default 5)
+  rippleSpeed?: number
+  // 0–10: wobble on mount, 0 = starts still (default 0)
+  wobble?: number
+  // 1–10: how firmly the blob is pulled back into a circle (default 5)
+  firmness?: number
   // show markers at each point
   markers?: boolean
   // show the position of the mouse relative to the blob
   showMousePosition?: boolean
-  //the height of the blob canvas
-  height: number
 }
 
 export type coordinate2D = { x: number; y: number }

@@ -6,5 +6,7 @@ module.exports = {
     '@storybook/addon-interactions',
     '@storybook/addon-controls'
   ],
-  framework: '@storybook/react'
+  framework: '@storybook/react',
+  // react-docgen-typescript (the 6.5 default) is incompatible with TypeScript 5
+  typescript: { reactDocgen: 'react-docgen' }
 }
